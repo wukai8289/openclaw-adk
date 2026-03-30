@@ -1,0 +1,81 @@
+{
+  "name": "@openclaw/adk",
+  "version": "0.1.0",
+  "description": "OpenClaw Agent Development Kit - Enterprise AI Agent Framework",
+  "type": "module",
+  "main": "packages/core/dist/index.js",
+  "types": "packages/core/dist/index.d.ts",
+  "bin": {
+    "openclaw-adk": "packages/cli/dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./packages/core/dist/index.d.ts",
+      "import": "./packages/core/dist/index.js"
+    },
+    "./marketplace": {
+      "types": "./packages/core/dist/marketplace.d.ts",
+      "import": "./packages/core/dist/marketplace.js"
+    },
+    "./certifier": {
+      "types": "./packages/core/dist/certifier.d.ts",
+      "import": "./packages/core/dist/certifier.js"
+    },
+    "./solutions": {
+      "types": "./packages/core/dist/solutions.d.ts",
+      "import": "./packages/core/dist/solutions.js"
+    }
+  },
+  "files": [
+    "packages/core/dist",
+    "packages/cli/dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p packages/core/tsconfig.json && tsc -p packages/cli/tsconfig.json",
+    "build:core": "tsc -p packages/core/tsconfig.json",
+    "build:cli": "tsc -p packages/cli/tsconfig.json",
+    "test": "vitest run packages/core/src",
+    "lint": "eslint packages/*/src",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "vitest": "^1.6.0",
+    "@types/node": "^20.10.0"
+  },
+  "keywords": [
+    "agent",
+    "ai",
+    "openclaw",
+    "sdk",
+    "development-kit",
+    "enterprise",
+    "skills",
+    "marketplace",
+    "certification",
+    "solutions",
+    "china"
+  ],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/adk.git"
+  },
+  "homepage": "https://openclaw.dev",
+  "bugs": {
+    "url": "https://github.com/openclaw/adk/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
